@@ -1,0 +1,19 @@
+{
+  "name": "admission-support-platform",
+  "version": "1.0.0",
+  "description": "University Admission Support Platform MVP",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server/app.js",
+    "start": "node src/server/app.js",
+    "check": "node --check src/server/app.js && node --check src/client/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

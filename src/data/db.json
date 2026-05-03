@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "id": "c1811b82-e30c-4066-853b-a674490ed8b6",
+      "name": "Miras",
+      "email": "miras@gmail.com",
+      "passwordHash": "cd01b86fa94929135fed5f9fb17c400a:ea5da0677692020a1fbec313d0ced2a67ba7bdc745b51c222791f37757ecf84ce21d308b1a74513b83b72aa6d2a25f093cc0f5b0c234ba0994c86d700a434286",
+      "createdAt": "2026-05-03T18:47:52.986Z",
+      "profile": {
+        "fullName": "Miras",
+        "city": "",
+        "examScore": 0,
+        "preferredSpecialization": "",
+        "budgetUsdPerYear": 0,
+        "preferredLanguage": "",
+        "targetDegree": "Bachelor",
+        "needsDormitory": false
+      },
+      "checklistStatus": {
+        "kbtu": {
+          "national-id-passport": false,
+          "unt-certificate": false,
+          "school-transcript": false,
+          "motivation-letter": false,
+          "medical-form-075-u": false,
+          "backup-plan-select-at-least-one-university-with-lower-score-threshold": false
+        }
+      },
+      "chatHistory": [
+        {
+          "role": "user",
+          "content": "Какие доки нужны для кбту",
+          "at": "2026-05-03T18:50:54.693Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Я могу помочь с выбором университета, дедлайнами, документами и стратегией поступления. Сформулируйте цель и текущие ограничения (балл, бюджет, город).",
+          "at": "2026-05-03T18:50:54.693Z"
+        },
+        {
+          "role": "user",
+          "content": "какие документы нужны в кбту",
+          "at": "2026-05-03T18:51:18.264Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Откройте блок Document Checklist, выберите университет и отметьте готовность каждого документа. Начните с ID, UNT, transcript и медформы.",
+          "at": "2026-05-03T18:51:18.264Z"
+        }
+      ]
+    }
+  ],
+  "reviews": [],
+  "consultantRequests": []
+}

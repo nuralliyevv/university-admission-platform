@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admission Compass | University Admission Support Platform</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-left"></div>
+    <div class="glow glow-right"></div>
+
+    <header class="site-header">
+      <div>
+        <p class="brand-kicker">University Admission Support Platform</p>
+        <h1 class="brand-title">Admission Compass</h1>
+      </div>
+      <div class="header-actions">
+        <span id="sessionStatus" class="session-badge">Guest mode</span>
+        <button id="logoutButton" class="btn btn-ghost" hidden>Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <h2>Один кабинет для поступления: поиск, сравнение, документы, roadmap и AI-помощник</h2>
+        <p>
+          Платформа объединяет ключевые процессы поступления в вузы Казахстана: прозрачный каталог,
+          персональные рекомендации, проверенные отзывы и гибридную консультацию (AI + человек).
+        </p>
+      </section>
+
+      <section id="authPanel" class="panel auth-panel">
+        <div class="auth-col">
+          <h3>Вход</h3>
+          <form id="loginForm" class="stack">
+            <label>Email<input name="email" type="email" required /></label>
+            <label>Пароль<input name="password" type="password" required minlength="8" /></label>
+            <button class="btn" type="submit">Войти</button>
+          </form>
+        </div>
+        <div class="auth-col">
+          <h3>Регистрация</h3>
+          <form id="registerForm" class="stack">
+            <label>Имя<input name="name" type="text" required /></label>
+            <label>Email<input name="email" type="email" required /></label>
+            <label>Пароль<input name="password" type="password" required minlength="8" /></label>
+            <button class="btn btn-alt" type="submit">Создать аккаунт</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" id="searchSection">
+        <div class="panel-header">
+          <h3>University Search</h3>
+          <p>Фильтруйте по городу, специальности, языку, бюджету и проходному баллу.</p>
+        </div>
+
+        <form id="searchFilters" class="filters">
+          <label>City
+            <select name="city">
+              <option value="">All</option>
+              <option>Almaty</option>
+              <option>Astana</option>
+              <option>Kaskelen</option>
+            </select>
+          </label>
+          <label>Specialization
+            <input name="specialization" type="text" placeholder="Computer Science" />
+          </label>
+          <label>Language
+            <select name="language">
+              <option value="">All</option>
+              <option>English</option>
+              <option>Kazakh</option>
+              <option>Russian</option>
+            </select>
+          </label>
+          <label>Max Tuition (USD)
+            <input name="maxTuition" type="number" min="0" step="100" placeholder="4000" />
+          </label>
+          <label>My Exam Score
+            <input name="examScore" type="number" min="0" max="140" placeholder="110" />
+          </label>
+          <button class="btn" type="submit">Search</button>
+        </form>
+
+        <div id="universityCards" class="card-grid"></div>
+
+        <div id="comparePanel" class="compare-panel" hidden>
+          <div class="panel-header">
+            <h3>University Comparison</h3>
+            <p>Сравнение до 3 вузов по ключевым критериям.</p>
+          </div>
+          <div id="compareTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="recommendationsSection" class="panel locked-feature">
+        <div class="panel-header">
+          <h3>Personalized Recommendations</h3>
+          <p>Расчёт совпадения по профилю: балл, город, язык, бюджет и специализация.</p>
+        </div>
+        <button id="loadRecommendations" class="btn">Сформировать рекомендации</button>
+        <div id="recommendationCards" class="recommendation-grid"></div>
+      </section>
+
+      <section id="checklistSection" class="panel locked-feature">
+        <div class="panel-header">
+          <h3>Document Checklist Generator</h3>
+          <p>Персональный чеклист документов для выбранного университета.</p>
+        </div>
+        <div class="checklist-controls">
+          <label>University
+            <select id="checklistUniversitySelect"></select>
+          </label>
+          <button id="loadChecklistBtn" class="btn btn-alt" type="button">Загрузить чеклист</button>
+          <button id="saveChecklistBtn" class="btn" type="button">Сохранить статус</button>
+        </div>
+        <div id="checklistItems" class="checklist-items"></div>
+      </section>
+
+      <section id="roadmapSection" class="panel">
+        <div class="panel-header">
+          <h3>Admission Roadmap</h3>
+          <p>Пошаговый план с дедлайнами для контроля процесса поступления.</p>
+        </div>
+        <div id="roadmapTimeline" class="roadmap"></div>
+      </section>
+
+      <section id="assistantSection" class="panel locked-feature">
+        <div class="panel-header">
+          <h3>AI Assistant + Human Consultant</h3>
+          <p>Быстрые ответы по стратегии поступления и заявка человеку-консультанту.</p>
+        </div>
+
+        <div id="chatMessages" class="chat-box"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Например: какие документы нужны для KBTU?" required />
+          <button class="btn" type="submit">Отправить</button>
+        </form>
+
+        <form id="consultantForm" class="consultant-form">
+          <label>Тема запроса
+            <input name="topic" type="text" placeholder="Нужна помощь с выбором между KBTU и NU" required />
+          </label>
+          <label>Контакт
+            <input name="contact" type="text" placeholder="Telegram @username" />
+          </label>
+          <button class="btn btn-alt" type="submit">Запросить человека-консультанта</button>
+        </form>
+
+        <div id="ticketList" class="ticket-list"></div>
+      </section>
+
+      <section id="profileSection" class="panel locked-feature">
+        <div class="panel-header">
+          <h3>User Profile</h3>
+          <p>Обновите профиль для точных рекомендаций и персонального roadmap.</p>
+        </div>
+
+        <form id="profileForm" class="profile-grid">
+          <label>Full Name<input name="fullName" type="text" /></label>
+          <label>City<input name="city" type="text" placeholder="Almaty" /></label>
+          <label>Exam Score<input name="examScore" type="number" min="0" max="140" /></label>
+          <label>Preferred Specialization<input name="preferredSpecialization" type="text" placeholder="Computer Science" /></label>
+          <label>Budget USD / year<input name="budgetUsdPerYear" type="number" min="0" step="100" /></label>
+          <label>Preferred Language
+            <select name="preferredLanguage">
+              <option value=""></option>
+              <option>English</option>
+              <option>Kazakh</option>
+              <option>Russian</option>
+            </select>
+          </label>
+          <label>Target Degree
+            <select name="targetDegree">
+              <option>Bachelor</option>
+              <option>Master</option>
+            </select>
+          </label>
+          <label class="checkbox-label">
+            <input name="needsDormitory" type="checkbox" />
+            Нужна общежитие опция
+          </label>
+          <button class="btn" type="submit">Сохранить профиль</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
